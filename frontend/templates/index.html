@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT Crop Recommendation System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🌾 IoT Crop Recommendation System</h1>
+            <p class="subtitle">Real-time sensor monitoring with AI-powered crop prediction</p>
+        </header>
+
+        <!-- Connection Status -->
+        <div class="status-bar">
+            <div class="status-item">
+                <span class="status-label">Arduino Status:</span>
+                <span id="connection-status" class="status-badge disconnected">Disconnected</span>
+            </div>
+            <button id="connect-btn" class="btn btn-primary">Connect Arduino</button>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content-grid">
+            <!-- Sensor Data Panel -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>📊 Live Sensor Data</h2>
+                </div>
+                <div class="card-body">
+                    <div class="sensor-grid">
+                        <div class="sensor-item">
+                            <div class="sensor-icon">🌡️</div>
+                            <div class="sensor-info">
+                                <span class="sensor-label">Temperature</span>
+                                <span class="sensor-value" id="temperature">--</span>
+                                <span class="sensor-unit">°C</span>
+                            </div>
+                        </div>
+
+                        <div class="sensor-item">
+                            <div class="sensor-icon">💧</div>
+                            <div class="sensor-info">
+                                <span class="sensor-label">Humidity</span>
+                                <span class="sensor-value" id="humidity">--</span>
+                                <span class="sensor-unit">%</span>
+                            </div>
+                        </div>
+
+                        <div class="sensor-item">
+                            <div class="sensor-icon">🌧️</div>
+                            <div class="sensor-info">
+                                <span class="sensor-label">Rainfall</span>
+                                <span class="sensor-value" id="rainfall">--</span>
+                                <span class="sensor-unit">mm</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="last-update">
+                        Last updated: <span id="last-update">Never</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prediction Panel -->
+            <div class="card prediction-card">
+                <div class="card-header">
+                    <h2>🎯 Recommended Crop</h2>
+                </div>
+                <div class="card-body">
+                    <div class="prediction-result">
+                        <div class="crop-icon">🌾</div>
+                        <h3 id="predicted-crop">Waiting for data...</h3>
+                        <p class="prediction-note">Based on current environmental conditions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manual Input Panel -->
+        <div class="card">
+            <div class="card-header">
+                <h2>🔧 Manual Prediction (Testing)</h2>
+            </div>
+            <div class="card-body">
+                <form id="manual-form" class="manual-form">
+                    <div class="form-group">
+                        <label for="manual-temp">Temperature (°C):</label>
+                        <input type="number" id="manual-temp" step="0.1" value="25" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="manual-humidity">Humidity (%):</label>
+                        <input type="number" id="manual-humidity" step="0.1" value="70" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="manual-rainfall">Rainfall (mm):</label>
+                        <input type="number" id="manual-rainfall" step="0.1" value="100" required>
+                    </div>
+                    <button type="submit" class="btn btn-secondary">Predict Crop</button>
+                </form>
+                <div id="manual-result" class="manual-result"></div>
+            </div>
+        </div>
+
+        <!-- System Info -->
+        <div class="info-panel">
+            <h3>ℹ️ System Information</h3>
+            <ul>
+                <li><strong>Hardware:</strong> Arduino Uno R3, DHT11, Raindrops Detection Sensor</li>
+                <li><strong>ML Algorithm:</strong> Random Forest Classifier</li>
+                <li><strong>Communication:</strong> USB Serial (9600 baud)</li>
+                <li><strong>Features:</strong> Temperature, Humidity, Rainfall</li>
+                <li><strong>Supported Crops:</strong> 22 different crops including Rice, Wheat, Maize, Cotton, etc.</li>
+            </ul>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>IoT-Based Crop Recommendation System | Final Year Engineering Project</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

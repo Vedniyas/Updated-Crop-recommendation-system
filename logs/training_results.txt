@@ -1,0 +1,75 @@
+EPICS – Random Forest Training Results
+==================================================
+
+DATASET INFORMATION
+Total samples: 4400
+Total features: 3
+
+FEATURES USED:
+- temperature
+- humidity
+- rainfall
+
+LABEL ENCODING:
+0 -> apple
+1 -> banana
+2 -> blackgram
+3 -> chickpea
+4 -> coconut
+5 -> coffee
+6 -> cotton
+7 -> grapes
+8 -> jute
+9 -> kidneybeans
+10 -> lentil
+11 -> maize
+12 -> mango
+13 -> mothbeans
+14 -> mungbean
+15 -> muskmelon
+16 -> orange
+17 -> papaya
+18 -> pigeonpeas
+19 -> pomegranate
+20 -> rice
+21 -> watermelon
+
+ACCURACY vs NUMBER OF TREES:
+Trees: 10 | Train Acc: 0.9986 | Val Acc: 0.9705 | OOB Acc: 0.9420
+Trees: 50 | Train Acc: 1.0000 | Val Acc: 0.9750 | OOB Acc: 0.9827
+Trees: 100 | Train Acc: 1.0000 | Val Acc: 0.9773 | OOB Acc: 0.9830
+Trees: 200 | Train Acc: 1.0000 | Val Acc: 0.9773 | OOB Acc: 0.9841
+Trees: 300 | Train Acc: 1.0000 | Val Acc: 0.9784 | OOB Acc: 0.9844
+
+FINAL MODEL PERFORMANCE:
+Final Accuracy: 97.50%
+
+CLASSIFICATION REPORT:
+              precision    recall  f1-score   support
+
+       apple       0.83      1.00      0.91        40
+      banana       1.00      1.00      1.00        40
+   blackgram       0.95      1.00      0.98        40
+    chickpea       0.95      1.00      0.98        40
+     coconut       1.00      1.00      1.00        40
+      coffee       1.00      1.00      1.00        40
+      cotton       1.00      0.90      0.95        40
+      grapes       0.91      1.00      0.95        40
+        jute       1.00      1.00      1.00        40
+ kidneybeans       1.00      0.95      0.97        40
+      lentil       0.95      1.00      0.98        40
+       maize       0.95      1.00      0.98        40
+       mango       1.00      1.00      1.00        40
+   mothbeans       1.00      0.85      0.92        40
+    mungbean       1.00      1.00      1.00        40
+   muskmelon       1.00      1.00      1.00        40
+      orange       0.95      0.90      0.92        40
+      papaya       1.00      1.00      1.00        40
+  pigeonpeas       1.00      1.00      1.00        40
+ pomegranate       1.00      0.85      0.92        40
+        rice       1.00      1.00      1.00        40
+  watermelon       1.00      1.00      1.00        40
+
+    accuracy                           0.97       880
+   macro avg       0.98      0.97      0.97       880
+weighted avg       0.98      0.97      0.97       880
